@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct TravelAldenteApp: App {
+    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if hasCompletedOnboarding {
+                DashboardView()
+            } else {
+                OnboardingView()
+            }
         }
     }
 }
